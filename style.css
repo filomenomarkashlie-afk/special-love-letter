@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at center, #fff0f5 0%, #fce4ec 60%, #f8bbd0 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Falling Petals Layer */
+#petal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -30px;
+  background: radial-gradient(circle at 30% 30%, #ffc1e3, #ff69b4, #c2185b);
+  border-radius: 50% 0 50% 50%;
+  animation: fall linear infinite;
+  filter: blur(0.3px);
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.9; }
+  100% { transform: translateY(105vh) rotate(360deg) translateX(-20px) scale(0.8); opacity: 0.1; }
+}
+
+/* Envelope Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: #f48fb1;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 0 15px 35px rgba(216, 27, 96, 0.25);
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Envelope Flaps */
+.envelope .front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+.envelope .flap {
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 110px solid #ec407a;
+  transform-origin: top;
+  transition: transform 0.6s ease, z-index 0.6s;
+  top: 0;
+}
+
+.envelope .pocket {
+  border-left: 150px solid #f06292;
+  border-right: 150px solid #f06292;
+  border-bottom: 100px solid #e91e63;
+  border-top: 100px solid transparent;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  bottom: 0;
+}
+
+/* Letter inside Envelope */
+.letter {
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  width: 270px;
+  height: 180px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.image-box {
+  width: 100px;
+  height: 100px;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+.text-box {
+  margin-top: 5px;
+  text-align: center;
+}
+
+.text-box p {
+  font-family: 'Sacramento', cursive;
+  font-size: 20px;
+  color: #ad1457;
+  font-weight: bold;
+}
+
+/* Open Animation Classes */
+.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.open .letter {
+  transform: translateY(-130px) scale(1.1);
+  height: 240px;
+  z-index: 4;
+}
+
+/* Button */
+button {
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff4081, #d81b60);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #ff80ab, #f50057);
+  transform: translateY(-2deg);
+}
